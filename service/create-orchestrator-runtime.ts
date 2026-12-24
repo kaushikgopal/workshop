@@ -55,7 +55,7 @@ export async function createOrchestratorRuntime(projectRoot: string, config: Wor
       escalationModel: await resolve(config.orchestrator.escalation_model),
     };
   } catch (error) {
-    await models.settleCredentialWrites();
+    await models.dispose();
     throw error;
   }
 }

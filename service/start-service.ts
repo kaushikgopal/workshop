@@ -330,7 +330,7 @@ export async function startService(): Promise<void> {
       markCleanupFailed();
     }
     try {
-      await resources.orchestratorRuntime?.models.settleCredentialWrites();
+      await resources.orchestratorRuntime?.models.dispose();
       resources.orchestratorRuntime = undefined;
     } catch (error) {
       process.exitCode = 1;

@@ -9,7 +9,7 @@ export type WorkflowSchedulerAvailability =
   | { kind: "running" }
   | { kind: "pending"; migrates: boolean }
   | { kind: "waiting"; on: readonly unknown[] }
-  | { kind: "sleeping"; until: number }
+  | { kind: "sleeping"; until?: number }
   | { kind: "completing" }
   | { kind: "blocked"; reason: "missing_task" | "task_too_old" | "migration_failed"; error?: unknown };
 

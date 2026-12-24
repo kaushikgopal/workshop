@@ -856,8 +856,8 @@ test("source-less retry resumes a numbered old SQLite checkpoint without replayi
       () => {},
       BACKGROUND_CONTEXT,
     );
+    assert.equal(saved.kind, "stored");
     assert.equal(saved.stored, 1);
-    assert.equal(saved.refused, undefined);
     const oldTask = await firstStorage.task(taskId, BACKGROUND_CONTEXT);
     assert.ok(oldTask);
     if (!oldTask) throw new Error("Historical workflow checkpoint was not saved");
@@ -1471,8 +1471,8 @@ test("unexpected step load errors during failure-brief building still fault the 
       () => {},
       BACKGROUND_CONTEXT,
     );
+    assert.equal(stored.kind, "stored");
     assert.equal(stored.stored, 1);
-    assert.equal(stored.refused, undefined);
 
     await seedHarness.close(BACKGROUND_CONTEXT);
     seedHarness = undefined;
